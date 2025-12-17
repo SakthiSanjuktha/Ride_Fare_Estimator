@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ride Fare Estimator - Tamil Nadu</title>
+    <link rel="stylesheet" href="/web/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="uber-header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <span>RideFare TN</span>
+            </div>
+            <div class="spark-status-header" id="sparkStatusHeader">
+                <span class="status-indicator"></span>
+                <span class="status-text">Spark Active</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Panel - Trip Input -->
+        <div class="left-panel">
+            <div class="panel-header">
+                <h1>Get a fare estimate</h1>
+                <p>Enter your trip details to see pricing</p>
+            </div>
+
+            <form id="fareForm" class="trip-form">
+                <!-- Pickup Location -->
+                <div class="location-input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="input-wrapper">
+                        <label>Pickup location</label>
+                        <select id="pickupCity" required>
+                            <option value="">Select pickup city</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Dropoff Location -->
+                <div class="location-input-group">
+                    <div class="input-icon dropoff-icon">
+                        <i class="fas fa-square"></i>
+                    </div>
+                    <div class="input-wrapper">
+                        <label>Dropoff location</label>
+                        <select id="dropoffCity" required>
+                            <option value="">Select dropoff city</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Date Time -->
+                <div class="datetime-group">
+                    <div class="input-icon">
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                    <div class="input-wrapper">
+                        <label>Pickup date & time</label>
+                        <input type="datetime-local" id="pickupDatetime" required>
+                    </div>
+                </div>
+
+                <!-- Passengers -->
+                <div class="passengers-group">
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="input-wrapper">
+                        <label>Passengers</label>
+                        <select id="passengerCount" required>
+                            <option value="1">1 passenger</option>
+                            <option value="2" selected>2 passengers</option>
+                            <option value="3">3 passengers</option>
+                            <option value="4">4 passengers</option>
+                            <option value="5">5 passengers</option>
+                            <option value="6">6 passengers</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="estimate-btn" id="estimateBtn">
+                    <span class="btn-text">See prices</span>
+                    <span class="btn-loader" style="display:none;"></span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Right Panel - Results -->
+        <div class="right-panel" id="resultsPanel">
+            <div class="no-results" id="noResults">
+                <i class="fas fa-map-marked-alt"></i>
+                <h2>Choose a trip</h2>
+                <p>Select your pickup and dropoff locations to see fare estimates</p>
+            </div>
+
+            <div class="results-content" id="resultsContent" style="display:none;">
+                <!-- Trip Summary -->
+                <div class="trip-summary">
+                    <h2>Trip details</h2>
+                    <div class="summary-item">
+                        <i class="fas fa-route"></i>
+                        <div>
+                            <span class="summary-label">Distance</span>
+                            <span class="summary-value" id="distanceDisplay">-- km</span>
+                        </div>
+                    </div>
+                    <div class="summary-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <span class="summary-label">Time of day</span>
+                            <span class="summary-value" id="timeDisplay">--</span>
+                        </div>
+                    </div>
+                    <div class="summary-item">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <span class="summary-label">Passengers</span>
+                            <span class="summary-value" id="passengersDisplay">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fare Card -->
+                <div class="fare-card">
+                    <div class="fare-header">
+                        <div class="fare-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="fare-info">
+                            <h3>UberGo</h3>
+                            <p>Affordable rides, all to yourself</p>
+                        </div>
+                    </div>
+                    <div class="fare-amount" id="fareAmount">₹--</div>
+                </div>
+
+                <!-- Fare Breakdown -->
+                <div class="fare-breakdown">
+                    <h3>Fare breakdown</h3>
+                    <div class="breakdown-list">
+                        <div class="breakdown-item">
+                            <span>Base fare</span>
+                            <span id="baseFareDisplay">₹--</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Distance fare</span>
+                            <span id="distanceFareDisplay">₹--</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Time surcharge</span>
+                            <span id="timeSurchargeDisplay">₹--</span>
+                        </div>
+                        <div class="breakdown-item surge" id="surgeItem" style="display:none;">
+                            <span>
+                                <i class="fas fa-bolt"></i> Weekend surge
+                            </span>
+                            <span id="surgeDisplay">--x</span>
+                        </div>
+                        <div class="breakdown-total">
+                            <span>Total fare</span>
+                            <span id="totalFareDisplay">₹--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Charts -->
+                <div class="charts-section">
+                    <h3><i class="fas fa-chart-line"></i> Fare Analytics Dashboard</h3>
+                    
+                    <div class="charts-grid">
+                        <!-- Bar Chart - Fare Components Breakdown -->
+                        <div class="chart-card">
+                            <h4><i class="fas fa-money-bill-wave"></i> Fare Components Breakdown</h4>
+                            <div class="chart-container">
+                                <canvas id="fareComponentsChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Line Chart - Time-Based Pricing Analysis -->
+                        <div class="chart-card">
+                            <h4><i class="fas fa-clock"></i> Time-Based Pricing Analysis</h4>
+                            <div class="chart-container">
+                                <canvas id="timeBasedChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Radar Chart - Multi-Metric Comparison -->
+                        <div class="chart-card full-width">
+                            <h4><i class="fas fa-radar"></i> Multi-Metric Comparison</h4>
+                            <div class="chart-container">
+                                <canvas id="multiMetricChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spark Monitoring -->
+                <div class="spark-monitor full-width">
+                    <h3><i class="fas fa-server"></i> Spark Monitoring</h3>
+                    <a href="http://localhost:4041" target="_blank" class="spark-link">
+                        <span>View Spark Web UI (Port 4041)</span>
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/web/script.js"></script>
+</body>
+</html>

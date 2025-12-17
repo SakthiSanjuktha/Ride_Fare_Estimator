@@ -1,0 +1,527 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: #f6f6f6;
+    color: #1f1f1f;
+}
+
+/* Header */
+.uber-header {
+    background: #000;
+    color: #fff;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo i {
+    font-size: 28px;
+}
+
+.spark-status-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4caf50;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Main Container */
+.main-container {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 480px 1fr;
+    gap: 30px;
+    min-height: calc(100vh - 200px);
+}
+
+/* Left Panel */
+.left-panel {
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    height: fit-content;
+}
+
+.panel-header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.panel-header p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* Form Inputs */
+.location-input-group,
+.datetime-group,
+.passengers-group {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f6f6f6;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.location-input-group:hover,
+.datetime-group:hover,
+.passengers-group:hover {
+    background: #eeeeee;
+}
+
+.input-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    flex-shrink: 0;
+}
+
+.input-icon i {
+    font-size: 16px;
+    color: #000;
+}
+
+.dropoff-icon i {
+    color: #000;
+}
+
+.input-wrapper {
+    flex: 1;
+}
+
+.input-wrapper label {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.input-wrapper select,
+.input-wrapper input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    padding: 5px 0;
+    font-weight: 500;
+    color: #000;
+    outline: none;
+}
+
+.input-wrapper select {
+    cursor: pointer;
+}
+
+/* Estimate Button */
+.estimate-btn {
+    width: 100%;
+    padding: 16px;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 10px;
+}
+
+.estimate-btn:hover {
+    background: #333;
+}
+
+.estimate-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-loader {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ffffff40;
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Right Panel */
+.right-panel {
+    background: #fff;
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.no-results {
+    text-align: center;
+    padding: 80px 20px;
+    color: #666;
+}
+
+.no-results i {
+    font-size: 64px;
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+.no-results h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+/* Trip Summary */
+.trip-summary {
+    margin-bottom: 30px;
+}
+
+.trip-summary h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.summary-item:last-child {
+    border-bottom: none;
+}
+
+.summary-item i {
+    font-size: 20px;
+    color: #000;
+    width: 24px;
+}
+
+.summary-item div {
+    display: flex;
+    justify-content: space-between;
+    flex: 1;
+}
+
+.summary-label {
+    color: #666;
+}
+
+.summary-value {
+    font-weight: 600;
+    color: #000;
+}
+
+/* Fare Card */
+.fare-card {
+    background: linear-gradient(135deg, #000 0%, #333 100%);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+}
+
+.fare-header {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.fare-icon {
+    width: 50px;
+    height: 50px;
+    background: #fff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fare-icon i {
+    font-size: 24px;
+    color: #000;
+}
+
+.fare-info h3 {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.fare-info p {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.fare-amount {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+/* Fare Breakdown */
+.fare-breakdown {
+    margin-bottom: 30px;
+}
+
+.fare-breakdown h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.breakdown-list {
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    font-size: 15px;
+}
+
+.breakdown-item.surge {
+    color: #d32f2f;
+    font-weight: 600;
+}
+
+.breakdown-item.surge i {
+    margin-right: 5px;
+}
+
+.breakdown-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0 0;
+    font-size: 18px;
+    font-weight: bold;
+    border-top: 2px solid #ddd;
+    margin-top: 10px;
+}
+
+/* Charts Section */
+.charts-section {
+    margin-bottom: 30px;
+}
+
+.charts-section h3 {
+    font-size: 20px;
+    margin-bottom: 25px;
+    font-weight: 600;
+    color: #000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.chart-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border: 1px solid #eee;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.chart-card:nth-child(1) { animation-delay: 0.1s; }
+.chart-card:nth-child(2) { animation-delay: 0.2s; }
+.chart-card:nth-child(3) { animation-delay: 0.3s; }
+
+.chart-card.full-width {
+    grid-column: 1 / -1;
+}
+
+.chart-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.chart-card h4 {
+    font-size: 17px;
+    margin-bottom: 20px;
+    color: #333;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* Spark Monitor */
+.spark-monitor {
+    background: linear-gradient(135deg, #1976d2 0%, #2196f3 100%);
+    border-radius: 12px;
+    padding: 30px;
+    color: white;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+}
+
+.spark-monitor.full-width {
+    grid-column: 1 / -1;
+}
+
+.spark-monitor h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.spark-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 24px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.spark-link:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.spark-link i {
+    margin-left: 10px;
+    font-size: 18px;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .main-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .right-panel {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 900px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .main-container {
+        padding: 0 15px;
+        margin: 20px auto;
+    }
+    
+    .left-panel,
+    .right-panel {
+        padding: 20px;
+    }
+    
+    .panel-header h1 {
+        font-size: 24px;
+    }
+    
+    .fare-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    
+    .fare-amount {
+        font-size: 28px;
+    }
+    
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
